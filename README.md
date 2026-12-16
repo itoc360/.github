@@ -6,10 +6,10 @@
     Stop fighting alert storms. Start resolving incidents faster.
   </p>
 
-  [![Website](https://img.shields.io/badge/Website-itoc360.com-0066FF?style=flat-square)](https://itoc360.com)
+  [![Website](https://img.shields.io/badge/Website-itoc360.com-0066FF?style=flat-square)](https://www.itoc360.com)
   [![Docs](https://img.shields.io/badge/Docs-docs.itoc360.com-orange?style=flat-square)](https://docs.itoc360.com)
-  [![Integrations](https://img.shields.io/badge/Integrations-50+-brightgreen?style=flat-square)](https://itoc360.com/integrations)
-  [![Free Trial](https://img.shields.io/badge/Free_Trial-No_CC_Required-success?style=flat-square)](https://itoc360.com)
+  [![Integrations](https://img.shields.io/badge/Integrations-50+-brightgreen?style=flat-square)](https://www.itoc360.com/integrations)
+  [![Free Trial](https://img.shields.io/badge/Free_Trial-No_CC_Required-success?style=flat-square)](https://www.itoc360.com)
 </div>
 
 ---
@@ -62,11 +62,11 @@ ITOC360 sits between your monitoring stack and your engineering team — correla
 
 ## Products
 
-### [On Call](https://itoc360.com/products/on-call/)
+### [On Call](https://www.itoc360.com/products/on-call/)
 Intelligent on-call scheduling and escalation automation for SRE teams.  
 Supports primary & secondary rotations · Follow-the-sun · Holiday overrides · Multi-team coverage
 
-### [IncidentOps](https://itoc360.com/products/incidentops/)
+### [IncidentOps](https://www.itoc360.com/products/incident-response/)
 End-to-end incident detection, correlation, and response.  
 AI-powered grouping · Root cause context · Automatic assignment · Full timeline visibility
 
@@ -117,7 +117,7 @@ AI-powered grouping · Root cause context · Automatic assignment · Full timeli
 ![Jira](https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white)
 ![Linear](https://img.shields.io/badge/Linear-5E6AD2?style=for-the-badge&logo=linear&logoColor=white)
 
-**[View all 50+ integrations with setup guides →](https://itoc360.com/integrations/)**
+**[View all 50+ integrations with setup guides →](https://www.itoc360.com/integrations/)**
 
 ---
 
@@ -125,25 +125,45 @@ AI-powered grouping · Root cause context · Automatic assignment · Full timeli
 
 | | |
 |---|---|
-| **Free Trial** | [Try ITOC360 with your real alerts — no credit card](https://itoc360.com) |
+| **Free Trial** | [Try ITOC360 with your real alerts — no credit card](https://www.itoc360.com) |
 | **Pricing** | [View plans & pricing](https://www.itoc360.com/pricing/) |
 | **Book a Demo** | [Schedule a 30-minute live walkthrough](https://www.itoc360.com/contact-us/) |
 | **Documentation** | [docs.itoc360.com](https://docs.itoc360.com) |
-| **Integrations** | [itoc360.com/integrations](https://itoc360.com/integrations) |
+| **Integrations** | [itoc360.com/integrations](https://www.itoc360.com/integrations) |
 | **Support** | [support@itoc360.com](mailto:support@itoc360.com) |
 
 ## Quick Start
 
 Send your first alert in under 60 seconds:
 
+1. In ITOC360, create a source and choose **Zapier** as its provider.
+2. Copy the source token and send an alert:
+
 ```bash
-curl -X POST https://api.itoc360.com/v1/alerts \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+curl -X POST https://api.itoc360.app/functions/v1/events \
+  -H "Authorization: Bearer YOUR_SOURCE_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
+    "id": "prod-server-01::cpu",
     "title": "High CPU on prod-server-01",
+    "status": "trigger",
     "severity": "critical",
-    "source": "custom",
-    "description": "CPU usage at 98% for 5 minutes"
+    "message": "CPU usage at 98% for 5 minutes"
   }'
+```
+
+To resolve it, send the same `id` with `"status": "resolve"`. `severity` is one of `critical`, `high`, `medium` or `low`.
+
+See the [Zapier integration guide](https://docs.itoc360.com/integrations/inbound-integrations/workflow-and-automation/zapier-integration) for every field.
+
+## Developer Tools
+
+| | |
+|---|---|
+| **Python** | [itoc360-python](https://github.com/itoc360/itoc360-python) · `pip install itoc360` |
+| **Go** | [itoc360-go](https://github.com/itoc360/itoc360-go) · `go get github.com/itoc360/itoc360-go` |
+| **TypeScript / Node.js** | [itoc360-typescript](https://github.com/itoc360/itoc360-typescript) · `npm install @itoc360/sdk` |
+| **.NET** | [itoc360-dotnet](https://github.com/itoc360/itoc360-dotnet) · `dotnet add package ITOC360.Sdk` |
+| **GitHub Actions** | [itoc360-action](https://github.com/itoc360/itoc360-action) · `uses: itoc360/itoc360-action@v1` |
+| **Graylog** | [ITOC360-graylog](https://github.com/itoc360/ITOC360-graylog) |
 
